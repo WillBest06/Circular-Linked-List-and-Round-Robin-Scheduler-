@@ -18,11 +18,18 @@ class CircularLinkedList:
             self.tail = newTailNode # sets current tail to new tail
 
     def removeHeadNode(self):
+        if self.tail == self.tail.next: # if list has only one node
+            self.tail = None
+            return
+
         currentHead = self.tail.next
         self.tail.next = currentHead.next # sets new head to node after old head
 
     def __repr__(self):
         stringRepr = ""
+
+        if self.tail == None:
+            return "List is empty"
 
         head = self.tail.next
         stringRepr += "(Head) " + str(head.data) + " -> "
@@ -35,21 +42,3 @@ class CircularLinkedList:
         stringRepr += "(Head)"
 
         return stringRepr
-
-myLL = CircularLinkedList()
-
-myLL.addNode(1)
-myLL.addNode(2)
-myLL.addNode(3)
-
-print(myLL.tail)
-print(myLL.tail.next)
-print(myLL.tail.next.next)
-
-myLL.removeHeadNode()
-
-print(myLL.tail)
-print(myLL.tail.next)
-print(myLL.tail.next.next)
-
-print(myLL)
