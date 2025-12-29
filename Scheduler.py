@@ -1,5 +1,6 @@
 from time import sleep
 from CircularLinkedList import CircularLinkedList
+from exampleTasks import exampleTasks
 
 class Scheduler:
     def __init__(self):
@@ -17,16 +18,20 @@ class Scheduler:
         self.queue.removeHeadNode()
 
     def actionAllTasks(self):
+        print()
+
         while self.queue.tail != None:
             self.actionNextTask()
 
         sleep(1)
-        print("\nAll tasks have been actioned!")
+        print("\nAll tasks have been actioned!\n")
 
-s = Scheduler()
+    def run(self):
+        for task in exampleTasks:
+            self.addNewTask(task)
+        
+        self.actionAllTasks()
 
-task = {"time": 1, "process": "Data analysis" }
-task2 = {"time": 2, "process": "Data analysis" }
-s.addNewTask(task)
-s.addNewTask(task2)
-s.actionAllTasks()
+if __name__ == "__main__":
+    s = Scheduler()
+    s.run()
