@@ -1,4 +1,4 @@
-from Node import Node
+from .Node import Node
 
 class CircularLinkedList:
     def __init__(self):
@@ -14,10 +14,13 @@ class CircularLinkedList:
         if self.tail != None:
             head = self.tail.next # preserves the current head
             self.tail.next = newTailNode # inserts new node after old tail
-            newTailNode.next = head # moves head pointer to after new tail
-            self.tail = newTailNode # sets current tail to new tail
+            newTailNode.next = head # new tail now points to existing head
+            self.tail = newTailNode # CLL now points to new tail
 
     def removeHeadNode(self):
+        if self.tail == None:
+            return
+
         if self.tail == self.tail.next: # if list has only one node
             self.tail = None
             return

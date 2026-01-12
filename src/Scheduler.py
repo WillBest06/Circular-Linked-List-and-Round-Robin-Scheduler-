@@ -1,19 +1,26 @@
 from time import sleep
-from CircularLinkedList import CircularLinkedList
-from exampleTasks import exampleTasks
+from .CircularLinkedList import CircularLinkedList
+from .exampleTasks import exampleTasks
 
 class Scheduler:
-    def __init__(self):
+    def __init__(self, taskSpeedModifier=1):
         self.queue = CircularLinkedList()
+        self.taskSpeedModifier = taskSpeedModifier
 
-    def addNewTask(self, taskData):
+    def addNewTask(self, taskData=None):
+        if type(taskData) != dict:
+            raise TypeError("Task must be a dictionary with keys 'process' and 'time'")
+
         self.queue.addNode(taskData)
 
     def actionNextTask(self):
+        if self.queue.tail == None:
+            return
+
         task = self.queue.tail.next
         taskTime = int(task.data["time"])
         taskProcess = task.data["process"]
-        sleep(taskTime)
+        sleep(taskTime / self.taskSpeedModifier)
         print(f"{taskProcess} complete. ({taskTime}s) ")
         self.queue.removeHeadNode()
 
