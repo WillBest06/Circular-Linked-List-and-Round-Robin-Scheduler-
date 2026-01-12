@@ -1,4 +1,4 @@
-from .Node import Node
+from Node import Node
 
 class CircularLinkedList:
     def __init__(self):
@@ -10,23 +10,31 @@ class CircularLinkedList:
         if self.tail == None:
             self.tail = newTailNode
             newTailNode.next = self.tail
-
-        if self.tail != None:
-            head = self.tail.next # preserves the current head
-            self.tail.next = newTailNode # inserts new node after old tail
-            newTailNode.next = head # new tail now points to existing head
-            self.tail = newTailNode # CLL now points to new tail
-
-    def removeHeadNode(self):
-        if self.tail == None:
+            newTailNode.last = self.tail
             return
 
-        if self.tail == self.tail.next: # if list has only one node
+        if self.tail != None:
+            newTailNode.next = self.tail.next # new tail points forwards to head node
+            newTailNode.last = self.tail # new tail points back to old tail
+
+            self.tail.next = newTailNode # old tail points forwards to new tail
+            newTailNode.next.last = newTailNode # head node points back to new tail
+            
+            self.tail = newTailNode
+
+    def removeNode(self, node):
+        if self.tail == self.tail.next: # if there is only one node in the list
             self.tail = None
             return
 
-        currentHead = self.tail.next
-        self.tail.next = currentHead.next # sets new head to node after old head
+        if node == self.tail:
+            self.tail = node.last # tail pointer moved to new tail 
+
+        lastNode = node.last
+        nextNode = node.next
+
+        lastNode.next = nextNode
+        nextNode.last = lastNode
 
     def __repr__(self):
         stringRepr = ""

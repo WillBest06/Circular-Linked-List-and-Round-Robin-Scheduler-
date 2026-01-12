@@ -1,28 +1,38 @@
 from time import sleep
-from .CircularLinkedList import CircularLinkedList
-from .exampleTasks import exampleTasks
+from CircularLinkedList import CircularLinkedList
+from exampleTasks import exampleTasks
 
 class Scheduler:
-    def __init__(self, taskSpeedModifier=1):
+    def __init__(self, schedulerSpeedModifier=1):
         self.queue = CircularLinkedList()
-        self.taskSpeedModifier = taskSpeedModifier
+        self.schedulerSpeedModifier = schedulerSpeedModifier
+        self.currentTask = self.queue.tail
 
     def addNewTask(self, taskData=None):
         if type(taskData) != dict:
-            raise TypeError("Task must be a dictionary with keys 'process' and 'time'")
+            raise TypeError("Task must be a dictionary with keys 'process', 'execution_time' and 'allocated_time")
 
         self.queue.addNode(taskData)
+        self.currentTask = self.queue.tail.next
 
     def actionNextTask(self):
         if self.queue.tail == None:
             return
 
-        task = self.queue.tail.next
-        taskTime = int(task.data["time"])
-        taskProcess = task.data["process"]
-        sleep(taskTime / self.taskSpeedModifier)
-        print(f"{taskProcess} complete. ({taskTime}s) ")
-        self.queue.removeHeadNode()
+        task = self.currentTask
+        
+        sleep(1 / self.schedulerSpeedModifier)
+        task.data["allocated_time"] += 1
+
+        executionTime = int(task.data["execution_time"])
+        allocated_time = int(task.data["allocated_time"])
+
+        if executionTime == allocated_time:
+            taskProcess = task.data["process"]
+            print(f"{taskProcess} complete. ({executionTime}s) ")
+            self.queue.removeNode(task)
+
+        self.currentTask = self.currentTask.next
 
     def actionAllTasks(self):
         print()
