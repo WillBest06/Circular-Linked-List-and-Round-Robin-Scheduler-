@@ -10,7 +10,7 @@ class SchedulerTests(unittest.TestCase):
 
     # add task
     def test_Scheduler_add_task(self):
-        exampleTaskData = {"process": "P1: Data analysis", "time": 3,}
+        exampleTaskData = {"process": "P1: Data analysis", "execution_time": 3, "allocated_time": 0}
         testScheduler = Scheduler()
         testScheduler.addNewTask(exampleTaskData)
         self.assertEqual(str(testScheduler.queue), f"(Head) {exampleTaskData} -> (Head)")
@@ -26,7 +26,7 @@ class SchedulerTests(unittest.TestCase):
     # action task
     def test_Scheduler_action_next_task(self):
         testScheduler = Scheduler()
-        exampleTaskData = {"process": "P1: Data analysis", "time": 1,}
+        exampleTaskData = {"process": "P1: Data analysis", "execution_time": 1, "allocated_time": 0}
         testScheduler.addNewTask(exampleTaskData)
         testScheduler.actionNextTask()
 
@@ -42,7 +42,7 @@ class SchedulerTests(unittest.TestCase):
     # action all tasks
     def test_Scheduler_action_all_tasks(self):
         testScheduler = Scheduler(100)
-        exampleTasks = [{"process": "P1: Data analysis", "time": 1,}, {"process": "P2: Web server request", "time": 1,},]
+        exampleTasks = [{"process": "P1: Data analysis", "execution_time": 1, "allocated_time": 0}, {"process": "P2: Web server request", "execution_time": 1, "allocated_time": 0},]
         
         for task in exampleTasks:
             testScheduler.addNewTask(task)
@@ -66,7 +66,6 @@ class SchedulerTests(unittest.TestCase):
             testScheduler.addNewTask(task)
         
         testScheduler.actionAllTasks()
-
 
 if __name__ == '__main__':
     unittest.main()

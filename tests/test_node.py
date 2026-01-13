@@ -6,6 +6,7 @@ class NodeTests(unittest.TestCase):
         testNode = Node("Example task")
         self.assertEqual(testNode.data, "Example task")
         self.assertEqual(testNode.next, None)
+        self.assertEqual(testNode.last, None)
 
     def test_node_repr(self):
         testNode = Node("Task 1")

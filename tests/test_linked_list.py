@@ -27,7 +27,9 @@ class CircularLinkedListTests(unittest.TestCase):
         testCLL = CircularLinkedList()
         testCLL.addNode("Example node")
 
-        testCLL.removeHeadNode()
+        nodeToBeRemoved = testCLL.tail
+
+        testCLL.removeNode(nodeToBeRemoved)
 
         self.assertEqual(testCLL.tail, None)
         self.assertEqual(str(testCLL), "List is empty")
@@ -35,7 +37,7 @@ class CircularLinkedListTests(unittest.TestCase):
     def test_CLL_remove_head_node_from_empty_CLL(self):
         testCLL = CircularLinkedList()
 
-        testCLL.removeHeadNode()
+        testCLL.removeNode(testCLL.tail)
 
         self.assertEqual(testCLL.tail, None)
         self.assertEqual(str(testCLL), "List is empty")

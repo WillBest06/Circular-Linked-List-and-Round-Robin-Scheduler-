@@ -1,4 +1,4 @@
-from Node import Node
+from .Node import Node
 
 class CircularLinkedList:
     def __init__(self):
@@ -23,6 +23,9 @@ class CircularLinkedList:
             self.tail = newTailNode
 
     def removeNode(self, node):
+        if self.tail == None:
+            return
+
         if self.tail == self.tail.next: # if there is only one node in the list
             self.tail = None
             return

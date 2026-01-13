@@ -1,6 +1,6 @@
 from time import sleep
-from CircularLinkedList import CircularLinkedList
-from exampleTasks import exampleTasks
+from .CircularLinkedList import CircularLinkedList
+from .exampleTasks import exampleTasks
 
 class Scheduler:
     def __init__(self, schedulerSpeedModifier=1):
